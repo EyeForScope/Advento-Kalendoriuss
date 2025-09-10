@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8">
+  <title>Kūčių laukimo advento kalendorius</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+    }
+    h1 {
+      color: darkred;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .day {
+      background: #fff;
+      border: 2px solid darkred;
+      border-radius: 10px;
+      padding: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .day:hover {
+      background: #ffe4e1;
+    }
+    .opened {
+      background: #d3ffd3 !important;
+      color: darkgreen;
+    }
+    /* Popup styles */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .popup-content p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    .close-btn {
+      background: darkred;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .close-btn:hover {
+      background: #b22222;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎄 Advento kalendorius 🎄</h1>
+  <p>Spustelk ant dienos langelio, kad sužinotum šiandienos užduotį!</p>
+
+  <div class="calendar" id="calendar"></div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <p id="questText"></p>
+      <button class="close-btn" id="closeBtn">UŽDARYTI</button>
+    </div>
+  </div>
+
+  <script>
+    const quests = {
+      1: "Apkabink savo draugą.",
+      2: "Parašyk padėkos laišką šeimos nariui.",
+      3: "Nupiešk kalėdinį atviruką.",
+      4: "Padėk mamai ar tėčiui buityje.",
+      5: "Pasakyk komplimentą trims žmonėms.",
+      6: "Padainuok kalėdinę dainą.",
+      7: "Išnešk šiukšles be priminimo.",
+      8: "Iškepk sausainių ir pasidalink su draugais.",
+      9: "Pasimelsk už artimuosius.",
+      10: "Pasirūpink, kad kažkas nusišypsotų.",
+      11: "Papuošk kambarį lemputėmis arba dekoracijomis.",
+      12: "Pasakyk 'ačiū' bent 5 kartus per dieną.",
+      13: "Pasidalink šokoladu su draugu.",
+      14: "Perskaityk trumpą kalėdinę istoriją.",
+      15: "Pasikalbėk su seneliu ar močiute telefonu.",
+      16: "Padėk draugui su pamokomis.",
+      17: "Išmok vieną naują kalėdinę giesmę.",
+      18: "Padaryk gerą darbą slapta.",
+      19: "Pasivaikščiok po lauką ir pasigrožėk žiemos peizažu.",
+      20: "Nupiešk sniego senį (ant popieriaus arba sniege).",
+      21: "Pasigamink karštos kakavos ir pasidalink su kitais.",
+      22: "Pasiruošk mažą staigmeną draugui ar broliui/sesei.",
+      23: "Skirk 10 minučių tyliai maldai arba apmąstymams.",
+      24: "Pasveikink visus su Kalėdomis ir apkabink artimuosius!"
+    };
+
+    const calendar = document.getElementById("calendar");
+    const popup = document.getElementById("popup");
+    const questText = document.getElementById("questText");
+    const closeBtn = document.getElementById("closeBtn");
+
+    for (let day = 1; day <= 24; day++) {
+      const div = document.createElement("div");
+      div.className = "day";
+      div.textContent = day;
+      div.addEventListener("click", () => {
+        questText.textContent = "Diena " + day + ": " + quests[day];
+        popup.style.display = "flex";
+        div.classList.add("opened");
+      });
+      calendar.appendChild(div);
+    }
+
+    closeBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+  </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</body>
+</html>
